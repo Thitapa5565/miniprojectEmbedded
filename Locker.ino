@@ -77,25 +77,17 @@ bool parseParcelData(String data)
         data.indexOf(',', comma2 + 1);
     if (comma3 == -1)
         return false;
-    String widthText =
-        data.substring(0, comma1);
-    String lengthText =
-        data.substring(comma1 + 1, comma2);
-    String heightText =
-        data.substring(comma2 + 1, comma3);
-    String lockerText =
-        data.substring(comma3 + 1);
+    String widthText = data.substring(0, comma1);
+    String lengthText = data.substring(comma1 + 1, comma2);
+    String heightText = data.substring(comma2 + 1, comma3);
+    String lockerText = data.substring(comma3 + 1);
     lockerText.trim();
     if (lockerText.length() == 0)
         return false;
-    parcel.width =
-        widthText.toFloat();
-    parcel.length =
-        lengthText.toFloat();
-    parcel.height =
-        heightText.toFloat();
-    parcel.locker =
-        lockerText.charAt(0);
+    parcel.width = widthText.toFloat();
+    parcel.length = lengthText.toFloat();
+    parcel.height = heightText.toFloat();
+    parcel.locker = lockerText.charAt(0);
     // ตรวจ locker code
     if (
         parcel.locker != 'S' &&
@@ -201,8 +193,7 @@ void readArduino()
 {
     if (!Serial2.available())
         return;
-    String data =
-        Serial2.readStringUntil('\n');
+    String data = Serial2.readStringUntil('\n');
     data.trim();
     if (data.length() == 0)
         return;
